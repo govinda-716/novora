@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVORA Admin Panel</title>
+<style>
+:root{--bg:#17171d;--card:#24242d;--card2:#30303a;--text:#f4f4f7;--muted:#aaaab5;--line:#464652;--purple:#6c3cff;--purple2:#4b24b9;--danger:#e5484d;--green:#2f9e6f}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+.hidden{display:none!important}.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top right,#5d34cf55,transparent 40%),#17171d}
+.login-box{width:min(100%,430px);background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;box-shadow:0 20px 60px #0008}
+.logo{font-size:34px;font-weight:800;color:#8b6cff;margin-bottom:8px}.sub{color:var(--muted);line-height:1.5;margin-bottom:25px}
+.container{max-width:1250px;margin:auto;padding:18px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px;background:var(--card);padding:16px;border:1px solid var(--line);border-radius:18px}
+.brand{font-size:24px;font-weight:800;color:#8b6cff}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:18px}.tabs button,.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}.tabs button{background:var(--card);color:var(--muted);border:1px solid var(--line);white-space:nowrap}.tabs button.active{background:var(--purple);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
+label{display:block;margin:0 0 7px;font-size:14px;color:#c9c9d2;font-weight:700}input,select,textarea{width:100%;background:var(--card2);border:2px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font-size:16px}textarea{min-height:95px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple)}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff}.btn-danger{background:var(--danger);color:#fff}.btn-muted{background:#3b3b46;color:#fff}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left}th{color:#bbb;white-space:nowrap}.small{font-size:12px;padding:7px 10px}.img-preview{width:70px;height:70px;object-fit:cover;border-radius:12px;background:#353540;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:16px}.stat b{font-size:26px;color:#9a82ff;display:block}
+.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:13px 22px;border-radius:30px;border:1px solid #444;z-index:9999;display:none}
+.order-status{padding:8px;border-radius:9px}.hint{color:var(--muted);font-size:13px;margin-top:6px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start;flex-direction:column}.container{padding:12px}.login-box{padding:24px}}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <div class="logo">🔐 Admin Login</div>
+    <div class="sub">Enter the private credentials stored on your server in the <b>.env</b> file.</div>
+    <form id="loginForm">
+      <div style="margin-bottom:16px"><label>Username</label><input id="username" autocomplete="username" required></div>
+      <div style="margin-bottom:18px"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" style="width:100%;padding:14px">Login →</button>
+    </form>
+  </div>
+</div>
+
+<div id="adminApp" class="hidden">
+  <div class="container">
+    <div class="topbar">
+      <div><div class="brand">👑 NOVORA Admin</div><div id="welcome" class="sub" style="margin:4px 0 0"></div></div>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>Total Products</span><b id="statProducts">0</b></div>
+      <div class="stat"><span>Total Orders</span><b id="statOrders">0</b></div>
+      <div class="stat"><span>Total Users</span><b id="statUsers">0</b></div>
+    </div>
+
+    <div class="tabs">
+      <button class="active" data-tab="products">📦 Products</button>
+      <button data-tab="add">➕ Add Product</button>
+      <button data-tab="orders">📋 Orders</button>
+      <button data-tab="users">👥 Users</button>
+    </div>
+
+    <section id="products" class="panel">
+      <div class="card">
+        <div class="actions" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">All Products</h2><button class="btn btn-muted" onclick="loadProducts()">🔄 Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Image</th><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Rating</th><th>Reviews</th><th>Action</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="add" class="panel hidden">
+      <div class="card">
+        <h2 id="formTitle">➕ Add New Product</h2>
+        <form id="productForm">
+          <input type="hidden" id="editId">
+          <div class="grid">
+            <div><label>Product Name *</label><input id="pName" required></div>
+            <div><label>Category *</label><select id="pCategory" required>
+              <option>Electronics</option><option>Fashion</option><option>Home</option><option>Beauty</option><option>Accessories</option><option>Grocery</option><option>Toys</option><option>Sports</option><option>Books</option><option>Auto</option>
+            </select></div>
+            <div><label>Price (₹) *</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+            <div><label>Original Price (₹) *</label><input id="pOldPrice" type="number" min="0" step="0.01" required></div>
+            <div><label>Discount Label</label><input id="pDiscount" placeholder="e.g. 50% OFF"></div>
+            <div><label>Emoji</label><input id="pEmoji" placeholder="e.g. 🎧"></div>
+            <div><label>Rating (0–5)</label><input id="pRating" type="number" min="0" max="5" step="0.1" value="4.0"></div>
+            <div><label>Reviews</label><input id="pReviews" type="number" min="0" step="1" value="0"></div>
+            <div class="full"><label>Main Image Filename or URL</label><input id="pImage" placeholder="earbuds.jpg OR https://example.com/image.jpg"><div class="hint">If you type <b>earbuds.jpg</b>, the server automatically uses <b>/images/earbuds.jpg</b>. Put the actual file inside <b>public/images/</b>.</div></div>
+            <div class="full"><label>Additional Images (comma separated)</label><input id="pImages" placeholder="side.jpg, back.jpg"></div>
+            <div class="full"><label>Description</label><textarea id="pDescription" placeholder="Write product description..."></textarea></div>
+          </div>
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">💾 Save Product</button>
+            <button class="btn btn-muted" type="button" onclick="resetForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="orders" class="panel hidden">
+      <div class="card">
+        <div class="actions" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">All Orders</h2><button class="btn btn-muted" onclick="loadOrders()">🔄 Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Customer</th><th>Product</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="users" class="panel hidden">
+      <div class="card">
+        <div class="actions" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">All Users</h2><button class="btn btn-muted" onclick="loadUsers()">🔄 Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody id="usersBody"></tbody></table></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/products.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let products=[];
+let staticSyncPromise=null;
+
+// Load products.js products into the database once so they appear in the
+// same Admin Products list and use the existing Edit/Delete API.
+function getStaticHandledNames(){
+  try{return new Set(JSON.parse(localStorage.getItem('novoraStaticHandledNames')||'[]'))}catch(e){return new Set()}
+}
+function saveStaticHandledNames(set){
+  localStorage.setItem('novoraStaticHandledNames',JSON.stringify([...set]));
+}
+
+async function syncStaticProducts(){
+  if(staticSyncPromise) return staticSyncPromise;
+  staticSyncPromise=(async()=>{
+    const staticProducts=Array.isArray(window.PRODUCTS)?window.PRODUCTS:[];
+    if(!staticProducts.length) return;
+
+    const current=await api('/api/products');
+    const existingNames=new Set((current.products||[])
+      .map(p=>String(p.name||'').trim().toLowerCase())
+      .filter(Boolean));
+    const handledNames=getStaticHandledNames();
+
+    for(const p of staticProducts){
+      const name=String(p.name||'').trim();
+      const key=name.toLowerCase();
+      if(!name || existingNames.has(key) || handledNames.has(key)) {
+        if(name && existingNames.has(key)) handledNames.add(key);
+        continue;
+      }
+
+      // products.js has two older entries using ratting/reveiws; normalize
+      // those fields without changing products.js itself.
+      const body={
+        name,
+        category:p.category||'Electronics',
+        price:Number(p.price)||0,
+        oldPrice:Number(p.oldPrice)||Number(p.price)||0,
+        discount:p.discount||'',
+        rating:Number(p.rating ?? p.ratting ?? 0),
+        reviews:Number(p.reviews ?? p.reveiws ?? 0),
+        emoji:p.emoji||'',
+        description:p.description||'',
+        image:p.image||'',
+        images:Array.isArray(p.images)?p.images:(p.image?[p.image]:[])
+      };
+
+      try{
+        await api('/api/admin/products',{method:'POST',body});
+        existingNames.add(key);
+        handledNames.add(key);
+        saveStaticHandledNames(handledNames);
+      }catch(err){
+        console.error('Static product import failed:',name,err);
+      }
+    }
+    saveStaticHandledNames(handledNames);
+  })().finally(()=>{staticSyncPromise=null});
+
+  return staticSyncPromise;
+}
+
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.style.display='none',2500)}
+async function api(url,options={}){
+  const cfg={credentials:'include',headers:{'Content-Type':'application/json'},...options};
+  if(cfg.body && typeof cfg.body==='object') cfg.body=JSON.stringify(cfg.body);
+  const res=await fetch(url,cfg);
+  let data={};try{data=await res.json()}catch(e){}
+  if(!res.ok) throw new Error(data.error||'API Error');
+  return data;
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function imageSrc(v){return v||''}
+function parseImages(v){if(Array.isArray(v))return v;if(!v)return [];try{return JSON.parse(v)}catch(e){return []}}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{
+    const data=await api('/api/admin/login',{method:'POST',body:{username:$('username').value.trim(),password:$('password').value}});
+    openAdmin(data.username);
+  }catch(err){toast('❌ '+err.message)}
+});
+
+async function checkAdmin(){
+  try{const d=await api('/api/admin/check');if(d.isAdmin)openAdmin(d.username)}catch(e){}
+}
+function openAdmin(username){
+  $('loginPage').classList.add('hidden');$('adminApp').classList.remove('hidden');
+  $('welcome').textContent='Logged in as '+username;
+  loadAll();
+}
+async function logout(){try{await api('/api/admin/logout',{method:'POST'})}catch(e){}location.reload()}
+
+document.querySelectorAll('.tabs button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));
+  btn.classList.add('active');$(btn.dataset.tab).classList.remove('hidden');
+  if(btn.dataset.tab==='products')loadProducts();
+  if(btn.dataset.tab==='orders')loadOrders();
+  if(btn.dataset.tab==='users')loadUsers();
+});
+
+async function loadAll(){await Promise.all([loadProducts(),loadOrders(),loadUsers()])}
+async function loadProducts(){
+  try{
+    await syncStaticProducts();
+    const d=await api('/api/products');products=d.products||[];$('statProducts').textContent=products.length;
+    $('productsBody').innerHTML=products.map(p=>`<tr>
+      <td>${p.image?`<img class="img-preview" src="${esc(imageSrc(p.image))}" onerror="this.style.visibility='hidden'">`:'—'}</td>
+      <td>${p.id}</td><td>${esc(p.name)}</td><td>${esc(p.category)}</td><td>₹${p.price}</td>
+      <td>⭐ ${p.rating??0}</td><td>${p.reviews??0}</td>
+      <td><button class="btn btn-primary small" onclick="editProduct(${p.id})">Edit</button> <button class="btn btn-danger small" onclick="deleteProduct(${p.id})">Delete</button></td>
+    </tr>`).join('');
+  }catch(e){toast('❌ '+e.message)}
+}
+function editProduct(id){
+  const p=products.find(x=>Number(x.id)===Number(id));if(!p)return;
+  $('editId').value=p.id;$('formTitle').textContent='✏️ Edit Product';
+  $('pName').value=p.name||'';$('pCategory').value=p.category||'Electronics';
+  $('pPrice').value=p.price??'';$('pOldPrice').value=p.oldPrice??'';
+  $('pDiscount').value=p.discount||'';$('pRating').value=p.rating??4;$('pReviews').value=p.reviews??0;
+  $('pEmoji').value=p.emoji||'';$('pDescription').value=p.description||'';
+  $('pImage').value=(p.image||'').replace(/^\/images\//,'');
+  $('pImages').value=parseImages(p.images).map(x=>String(x).replace(/^\/images\//,'')).join(', ');
+  document.querySelector('[data-tab="add"]').click();
+}
+function resetForm(){$('productForm').reset();$('editId').value='';$('formTitle').textContent='➕ Add New Product';$('pRating').value=4;$('pReviews').value=0}
+
+$('productForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const id=$('editId').value;
+  const body={
+    name:$('pName').value.trim(),category:$('pCategory').value,
+    price:Number($('pPrice').value),oldPrice:Number($('pOldPrice').value),
+    discount:$('pDiscount').value.trim(),rating:Number($('pRating').value||4),
+    reviews:Number($('pReviews').value||0),emoji:$('pEmoji').value.trim(),
+    description:$('pDescription').value.trim(),image:$('pImage').value.trim(),
+    images:$('pImages').value.split(',').map(x=>x.trim()).filter(Boolean)
+  };
+  try{
+    const d=await api(id?`/api/admin/products/${id}`:'/api/admin/products',{method:id?'PUT':'POST',body});
+    toast(id?'✅ Product updated':'✅ Product added with ID '+d.id);
+    resetForm();await loadProducts();document.querySelector('[data-tab="products"]').click();
+  }catch(err){toast('❌ '+err.message)}
+});
+
+async function deleteProduct(id){
+  if(!confirm('Delete this product permanently?'))return;
+  try{
+    const product=products.find(x=>Number(x.id)===Number(id));
+    if(product && Array.isArray(window.PRODUCTS)){
+      const staticMatch=window.PRODUCTS.some(p=>String(p.name||'').trim().toLowerCase()===String(product.name||'').trim().toLowerCase());
+      if(staticMatch){
+        const handled=getStaticHandledNames();
+        handled.add(String(product.name||'').trim().toLowerCase());
+        saveStaticHandledNames(handled);
+      }
+    }
+    await api('/api/admin/products/'+id,{method:'DELETE'});
+    toast('🗑️ Product deleted');
+    loadProducts();
+  }catch(e){toast('❌ '+e.message)}
+}
+
+async function loadOrders(){
+  try{
+    const d=await api('/api/admin/orders');const rows=d.orders||[];$('statOrders').textContent=rows.length;
+    $('ordersBody').innerHTML=rows.map(o=>`<tr>
+      <td>#${o.id}</td><td>${esc(o.user_name||o.address_name||'User')}</td><td>${esc(o.product_name)}</td>
+      <td>₹${o.total}</td><td>${esc(o.payment_method)}</td>
+      <td><select class="order-status" onchange="updateStatus(${o.id},this.value)">
+        ${['Pending','Confirmed','Packed','Shipped','Delivered','Cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+      </select></td></tr>`).join('');
+  }catch(e){toast('❌ '+e.message)}
+}
+async function updateStatus(id,status){try{await api(`/api/admin/orders/${id}/status`,{method:'PUT',body:{status}});toast('✅ Status updated')}catch(e){toast('❌ '+e.message);loadOrders()}}
+
+async function loadUsers(){
+  try{
+    const d=await api('/api/users');const rows=d.users||[];$('statUsers').textContent=rows.length;
+    $('usersBody').innerHTML=rows.map(u=>`<tr><td>${u.id}</td><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${esc(u.phone)}</td><td>${u.created_at?new Date(u.created_at).toLocaleDateString():'—'}</td></tr>`).join('');
+  }catch(e){toast('❌ '+e.message)}
+}
+checkAdmin();
+</script>
+</body>
+</html>
