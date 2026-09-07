@@ -312,11 +312,6 @@
     @media (max-width: 900px) { .products { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 620px) {
       .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      /* Meesho-style larger product image area on mobile */
-      .product-img {
-        height: auto;
-        aspect-ratio: 1 / 1;
-      }
     }
     @media (max-width: 360px) { .products { grid-template-columns: 1fr; } }
     .product {
@@ -344,7 +339,8 @@
     .product-img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #f5f5f7;
     }
     .wishlist-btn {
       position: absolute;
@@ -676,7 +672,7 @@
     .drawer-product-img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
     .drawer-product-img .emoji {
       font-size: clamp(26px, 3.5vw, 38px);
@@ -797,7 +793,8 @@
       color: #555;
       margin-bottom: 4px;
     }
-    .auth-form .form-group input {
+    .auth-form .form-group input,
+    .auth-form .form-group select {
       width: 100%;
       padding: clamp(10px, 1.2vh, 14px) clamp(12px, 1.5vw, 16px);
       border: 2px solid #e0e0e0;
@@ -806,7 +803,8 @@
       transition: 0.3s;
       background: #fafafa;
     }
-    .auth-form .form-group input:focus {
+    .auth-form .form-group input:focus,
+    .auth-form .form-group select:focus {
       border-color: #6c3cff;
       outline: none;
       background: white;
@@ -948,6 +946,90 @@
       color: #999;
     }
 
+    /* ===== SEARCH HISTORY ===== */
+    #searchHistoryContainer {
+      background: #ffffff;
+      padding: 8px 16px;
+      border-bottom: 1px solid #eee;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    #searchHistoryContainer .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    #searchHistoryContainer .history-header span {
+      font-weight: 600;
+      font-size: 14px;
+      color: #555;
+    }
+    #searchHistoryContainer .history-header button {
+      background: none;
+      border: none;
+      color: #999;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #searchHistoryContainer .history-header button:hover {
+      color: #ff4757;
+    }
+    #searchHistoryList {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #searchHistoryList .history-item {
+      background: #f0ecff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+      color: #6c3cff;
+      border: 1px solid #d4ccff;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    #searchHistoryList .history-item:hover {
+      background: #6c3cff;
+      color: white;
+      border-color: #6c3cff;
+      transform: scale(1.02);
+    }
+
+    /* ===== PHONE INPUT STYLES ===== */
+    input[type="tel"] {
+      transition: border-color 0.3s, background 0.3s;
+    }
+    input[type="tel"].error {
+      border-color: #ff4757 !important;
+      background: #fff5f5 !important;
+    }
+    input[type="tel"]:focus {
+      border-color: #6c3cff;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(108, 60, 255, 0.1);
+    }
+    input[type="tel"]:valid {
+      border-color: #1b8c4a;
+    }
+    .hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+      transition: color 0.3s;
+      min-height: 20px;
+    }
+    .hint.valid {
+      color: #1b8c4a;
+    }
+    .hint.invalid {
+      color: #ff4757;
+    }
+
     /* ===== DETAIL OVERLAY ===== */
     .detail-overlay {
       position: fixed;
@@ -1034,11 +1116,12 @@
     .slider-container img {
       min-width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       flex-shrink: 0;
       pointer-events: none;
       user-select: none;
       -webkit-user-drag: none;
+      background: #f5f5f7;
     }
     .slider-btn {
       position: absolute;
@@ -1103,12 +1186,13 @@
     .thumbnail-strip img {
       width: 60px;
       height: 60px;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 8px;
       border: 2px solid transparent;
       cursor: pointer;
       transition: 0.3s;
       flex-shrink: 0;
+      background: #f5f5f7;
     }
     .thumbnail-strip img:hover {
       border-color: #6c3cff;
@@ -1250,7 +1334,7 @@
     .related-grid .related-item img {
       width: 100%;
       aspect-ratio: 1/1;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 8px;
       background: #e8e8eb;
     }
@@ -1356,7 +1440,8 @@
       color: #ff4757;
       margin-left: 2px;
     }
-    .address-modal .form-group input {
+    .address-modal .form-group input,
+    .address-modal .form-group select {
       width: 100%;
       padding: 12px 16px;
       border: 2px solid #e8e8eb;
@@ -1365,7 +1450,8 @@
       transition: 0.3s;
       background: #fafafc;
     }
-    .address-modal .form-group input:focus {
+    .address-modal .form-group input:focus,
+    .address-modal .form-group select:focus {
       border-color: #6c3cff;
       outline: none;
       background: white;
@@ -1514,7 +1600,7 @@
     .review-product-card .img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
     .review-product-card .img .emoji {
       font-size: 32px;
@@ -1980,7 +2066,7 @@
     .order-product-card .img img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
     }
     .order-product-card .img .emoji {
       font-size: 32px;
@@ -2551,9 +2637,17 @@
     <div class="search-area" id="searchArea">
       <div class="search">
         <span class="search-icon">⌕</span>
-        <input id="searchInput" type="text" placeholder="Search products...">
+        <input id="searchInput" type="text" placeholder="Search products..." autocomplete="off">
         <button onclick="searchProducts()">🔍</button>
       </div>
+    </div>
+    <!-- ===== SEARCH HISTORY ===== -->
+    <div id="searchHistoryContainer" style="display:none;">
+      <div class="history-header">
+        <span>🕐 Recent Searches</span>
+        <button onclick="clearSearchHistory()">Clear All</button>
+      </div>
+      <div id="searchHistoryList"></div>
     </div>
   </header>
 
@@ -2580,14 +2674,47 @@
       <div class="modal-header"><h2>📍 <span>NOVORA</span> Delivery</h2><button class="modal-close" onclick="closeAddressForm()">✕</button></div>
       <form id="addressForm" onsubmit="submitAddress(event)" novalidate>
         <div class="form-group"><label>Full Name <span class="required">*</span></label><input type="text" id="addrName" placeholder="Enter your full name" required><div class="error-msg" id="nameError">⚠️ Please enter your full name</div></div>
-        <div class="form-group"><label>Contact Number <span class="required">*</span></label><input type="tel" id="addrPhone" placeholder="Enter phone number" required><div class="error-msg" id="phoneError">⚠️ Please enter your contact number</div></div>
+        
+        <div class="form-group">
+          <label>Country <span class="required">*</span></label>
+          <select id="addrCountry" required onchange="updateAddressCurrency(); updatePhonePlaceholder()">
+            <option value="IN">🇮🇳 India (INR)</option>
+            <option value="US">🇺🇸 United States (USD)</option>
+            <option value="PK">🇵🇰 Pakistan (PKR)</option>
+            <option value="GB">🇬🇧 United Kingdom (GBP)</option>
+            <option value="CA">🇨🇦 Canada (CAD)</option>
+            <option value="AU">🇦🇺 Australia (AUD)</option>
+            <option value="DE">🇩🇪 Germany (EUR)</option>
+            <option value="FR">🇫🇷 France (EUR)</option>
+            <option value="AE">🇦🇪 UAE (AED)</option>
+            <option value="SG">🇸🇬 Singapore (SGD)</option>
+            <option value="CN">🇨🇳 China (CNY)</option>
+            <option value="JP">🇯🇵 Japan (JPY)</option>
+            <option value="KR">🇰🇷 South Korea (KRW)</option>
+          </select>
+        </div>
+
         <div class="form-group"><label>House no. / Building <span class="required">*</span></label><input type="text" id="addrHouse" placeholder="Enter house/building number" required><div class="error-msg" id="houseError">⚠️ Please enter house/building</div></div>
         <div class="form-group"><label>Road / Area <span class="required">*</span></label><input type="text" id="addrArea" placeholder="Enter road, area or colony" required><div class="error-msg" id="areaError">⚠️ Please enter road/area</div></div>
+        
         <div class="form-row">
-          <div class="form-group"><label>Pincode <span class="required">*</span></label><input type="text" id="addrPincode" placeholder="Pincode" required><div class="error-msg" id="pincodeError">⚠️ Please enter pincode</div></div>
           <div class="form-group"><label>City <span class="required">*</span></label><input type="text" id="addrCity" placeholder="City" required><div class="error-msg" id="cityError">⚠️ Please enter city</div></div>
+          <div class="form-group"><label>State/Province <span class="required">*</span></label><input type="text" id="addrState" placeholder="State/Province" required><div class="error-msg" id="stateError">⚠️ Please enter state/province</div></div>
         </div>
-        <div class="form-group"><label>State <span class="required">*</span></label><input type="text" id="addrState" placeholder="State" required><div class="error-msg" id="stateError">⚠️ Please enter state</div></div>
+
+        <div class="form-row">
+          <div class="form-group"><label id="postalLabel">Postal/ZIP Code <span class="required">*</span></label><input type="text" id="addrPincode" placeholder="Postal/ZIP Code" required><div class="error-msg" id="pincodeError">⚠️ Please enter postal code</div></div>
+          <div class="form-group">
+            <label>Phone Number <span class="required">*</span></label>
+            <input type="tel" id="addrPhone" placeholder="Enter phone number" required 
+                   oninput="validatePhoneInput(this)" 
+                   onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                   onpaste="return false">
+            <div class="error-msg" id="phoneError">⚠️ Please enter a valid phone number</div>
+            <div class="hint" id="phoneHint" style="font-size:12px;color:#999;margin-top:4px;"></div>
+          </div>
+        </div>
+
         <button type="submit" class="submit-btn">🚚 Continue to Payment</button>
       </form>
     </div>
@@ -2736,8 +2863,44 @@
             <div class="form-group"><label>👤 Full Name</label><input type="text" id="signupNameModal" placeholder="Enter your name" required></div>
             <div class="form-group"><label>📧 Email</label><input type="email" id="signupEmailModal" placeholder="Enter your email" required></div>
           </div>
-          <div class="form-group"><label>📱 Phone Number</label><input type="tel" id="signupPhoneModal" placeholder="Enter phone number" required></div>
-          <div class="form-group"><label>🔒 Password</label><input type="password" id="signupPasswordModal" placeholder="Create a password (min 6 chars)" minlength="6" required></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>🌍 Country</label>
+              <select id="signupCountryModal" onchange="updateSignupFields(); updateSignupPhonePlaceholder()">
+                <option value="IN">🇮🇳 India (+91)</option>
+                <option value="US">🇺🇸 United States (+1)</option>
+                <option value="PK">🇵🇰 Pakistan (+92)</option>
+                <option value="GB">🇬🇧 United Kingdom (+44)</option>
+                <option value="CA">🇨🇦 Canada (+1)</option>
+                <option value="AU">🇦🇺 Australia (+61)</option>
+                <option value="DE">🇩🇪 Germany (+49)</option>
+                <option value="FR">🇫🇷 France (+33)</option>
+                <option value="AE">🇦🇪 UAE (+971)</option>
+                <option value="SG">🇸🇬 Singapore (+65)</option>
+                <option value="CN">🇨🇳 China (+86)</option>
+                <option value="JP">🇯🇵 Japan (+81)</option>
+                <option value="KR">🇰🇷 South Korea (+82)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>📱 Phone</label>
+              <input type="tel" id="signupPhoneModal" placeholder="Enter phone number" required
+                     oninput="validatePhoneInput(this)"
+                     onkeypress="return event.charCode >= 48 && event.charCode <= 57"
+                     onpaste="return false">
+              <div class="hint" id="signupPhoneHint" style="font-size:12px;color:#999;margin-top:4px;"></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>🔒 Password</label>
+              <input type="password" id="signupPasswordModal" placeholder="Min 6 chars" minlength="6" required>
+            </div>
+            <div class="form-group">
+              <label>💰 Currency</label>
+              <input type="text" id="signupCurrencyModal" value="INR" readonly style="background:#f0f0f0;cursor:not-allowed;">
+            </div>
+          </div>
           <button type="submit" class="submit-btn">Create Account →</button>
           <div class="switch-link">Already have an account? <span onclick="switchLoginTab('login')">Login here</span></div>
         </form>
@@ -2796,8 +2959,342 @@
   <div class="toast" id="toast">Done</div>
 
   <script>
+    // ============================================================
+    // 🔍 SEARCH FUNCTIONS
+    // ============================================================
+
+    const SEARCH_HISTORY_KEY = 'novora_search_history';
+
+    function normalizeSearchText(value) {
+      return String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function levenshteinDistance(a, b) {
+      a = normalizeSearchText(a);
+      b = normalizeSearchText(b);
+      if (!a) return b.length;
+      if (!b) return a.length;
+
+      const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 0; i < a.length; i++) {
+        let cur = [i + 1];
+        for (let j = 0; j < b.length; j++) {
+          const insert = cur[j] + 1;
+          const remove = prev[j + 1] + 1;
+          const replace = prev[j] + (a[i] === b[j] ? 0 : 1);
+          cur.push(Math.min(insert, remove, replace));
+        }
+        for (let j = 0; j < cur.length; j++) prev[j] = cur[j];
+      }
+      return prev[b.length];
+    }
+
+    function wordSimilarity(queryWord, productWord) {
+      if (!queryWord || !productWord) return 0;
+      if (queryWord === productWord) return 1;
+      if (productWord.includes(queryWord) || queryWord.includes(productWord)) return 0.82;
+
+      const distance = levenshteinDistance(queryWord, productWord);
+      const maxLen = Math.max(queryWord.length, productWord.length);
+      if (maxLen <= 2) return distance === 1 ? 0.65 : 0;
+      return distance <= Math.max(1, Math.floor(maxLen * 0.34))
+        ? Math.max(0.45, 1 - distance / maxLen)
+        : 0;
+    }
+
+    function searchScore(product, query) {
+      const q = normalizeSearchText(query);
+      if (!q) return 0;
+
+      const fields = [
+        { value: product.name, weight: 1.00 },
+        { value: product.category, weight: 0.82 },
+        { value: product.description, weight: 0.62 },
+        { value: product.emoji, weight: 0.25 }
+      ];
+
+      let best = 0;
+      const queryWords = q.split(' ').filter(Boolean);
+
+      fields.forEach(({ value, weight }) => {
+        const field = normalizeSearchText(value);
+        if (!field) return;
+
+        if (field === q) best = Math.max(best, 1 * weight);
+        if (field.includes(q)) best = Math.max(best, 0.96 * weight);
+
+        const productWords = field.split(' ').filter(Boolean);
+        queryWords.forEach(qw => {
+          productWords.forEach(pw => {
+            best = Math.max(best, wordSimilarity(qw, pw) * weight);
+          });
+        });
+      });
+
+      const nameWords = normalizeSearchText(product.name).split(' ').filter(Boolean);
+      const matchedWords = queryWords.filter(qw =>
+        nameWords.some(pw => wordSimilarity(qw, pw) >= 0.45)
+      ).length;
+
+      if (queryWords.length && matchedWords) {
+        best = Math.min(1, best + (matchedWords / queryWords.length) * 0.12);
+      }
+
+      return best;
+    }
+
+    function getSearchResults(query) {
+      const scored = productDB
+        .map(product => ({ product, score: searchScore(product, query) }))
+        .sort((a, b) => b.score - a.score);
+
+      const meaningful = scored.filter(item => item.score >= 0.40);
+      return (meaningful.length ? meaningful : scored.slice(0, Math.min(8, scored.length)))
+        .map(item => item.product);
+    }
+
+    function saveSearchQuery(query) {
+      const clean = String(query || '').trim();
+      if (!clean) return;
+
+      let history = loadSearchHistory();
+      history = [clean, ...history.filter(item => item !== clean)].slice(0, 10);
+      localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history));
+      renderSearchHistory();
+    }
+
+    function loadSearchHistory() {
+      try {
+        const history = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]');
+        return Array.isArray(history) ? history : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderSearchHistory() {
+      const container = document.getElementById('searchHistoryContainer');
+      const list = document.getElementById('searchHistoryList');
+      const history = loadSearchHistory();
+
+      if (history.length === 0) {
+        container.style.display = 'none';
+        return;
+      }
+
+      container.style.display = 'block';
+      list.innerHTML = history.map(item => `
+        <span class="history-item" onclick="searchFromHistory('${item.replace(/'/g, "\\'")}')">
+          🔍 ${item}
+        </span>
+      `).join('');
+    }
+
+    function searchFromHistory(query) {
+      document.getElementById('searchInput').value = query;
+      searchProducts();
+    }
+
+    function clearSearchHistory() {
+      localStorage.removeItem(SEARCH_HISTORY_KEY);
+      renderSearchHistory();
+      showToast('🗑️ Search history cleared');
+    }
+
+    function searchProducts() {
+      const rawQuery = document.getElementById('searchInput').value.trim();
+      const q = normalizeSearchText(rawQuery);
+
+      if (!q) {
+        renderProducts(productDB);
+        showToast('Showing all products');
+        return;
+      }
+
+      saveSearchQuery(rawQuery);
+      const filtered = getSearchResults(q);
+      renderProducts(filtered);
+      showToast(filtered.length + ' products found');
+    }
+
+    // ============================================================
+    // 🌍 COUNTRY & CURRENCY — WITH REAL EXCHANGE RATES
+    // ============================================================
+
+    const countryCurrencyMap = {
+      'IN': 'INR', 'US': 'USD', 'PK': 'PKR', 'GB': 'GBP',
+      'CA': 'CAD', 'AU': 'AUD', 'DE': 'EUR', 'FR': 'EUR',
+      'AE': 'AED', 'SG': 'SGD', 'NZ': 'NZD', 'MY': 'MYR',
+      'SA': 'SAR', 'CN': 'CNY', 'JP': 'JPY', 'KR': 'KRW'
+    };
+
+    const currencySymbols = {
+      'INR': '₹', 'USD': '$', 'PKR': 'Rs', 'GBP': '£',
+      'CAD': 'C$', 'AUD': 'A$', 'EUR': '€', 'AED': 'د.إ',
+      'SGD': 'S$', 'NZD': 'NZ$', 'MYR': 'RM', 'SAR': 'ر.س',
+      'CNY': '¥', 'JPY': '¥', 'KRW': '₩'
+    };
+
+    const exchangeRates = {
+      'INR': 1, 'USD': 0.0106, 'PKR': 2.95, 'GBP': 0.0081,
+      'CAD': 0.0143, 'AUD': 0.0156, 'EUR': 0.0095, 'AED': 0.0389,
+      'SGD': 0.0138, 'NZD': 0.0170, 'MYR': 0.0458, 'SAR': 0.0398,
+      'CNY': 0.076, 'JPY': 1.55, 'KRW': 14.2
+    };
+
+    function convertPrice(priceInINR, targetCurrency) {
+      const rate = exchangeRates[targetCurrency] || 1;
+      return Math.round(priceInINR * rate * 100) / 100;
+    }
+
+    function getFormattedPrice(priceInINR, currency) {
+      const converted = convertPrice(priceInINR, currency);
+      const symbol = currencySymbols[currency] || '₹';
+      return symbol + converted;
+    }
+
+    // ============================================================
+    // 📱 PHONE VALIDATION — COUNTRY WISE
+    // ============================================================
+
+    const phoneValidationRules = {
+      'IN': { min: 10, max: 10, code: '+91', hint: '10 digits (e.g. 9876543210)' },
+      'US': { min: 10, max: 10, code: '+1', hint: '10 digits (e.g. 1234567890)' },
+      'PK': { min: 10, max: 11, code: '+92', hint: '10-11 digits' },
+      'GB': { min: 10, max: 10, code: '+44', hint: '10 digits' },
+      'CA': { min: 10, max: 10, code: '+1', hint: '10 digits' },
+      'AU': { min: 8, max: 11, code: '+61', hint: '8-11 digits' },
+      'DE': { min: 6, max: 13, code: '+49', hint: '6-13 digits' },
+      'FR': { min: 9, max: 9, code: '+33', hint: '9 digits' },
+      'AE': { min: 9, max: 9, code: '+971', hint: '9 digits' },
+      'SG': { min: 8, max: 8, code: '+65', hint: '8 digits' },
+      'CN': { min: 11, max: 11, code: '+86', hint: '11 digits' },
+      'JP': { min: 10, max: 11, code: '+81', hint: '10-11 digits' },
+      'KR': { min: 10, max: 11, code: '+82', hint: '10-11 digits' }
+    };
+
+    function getPhoneRules(countryCode) {
+      return phoneValidationRules[countryCode] || { min: 8, max: 15, code: '', hint: 'Enter valid phone number' };
+    }
+
+    function validatePhoneInput(input) {
+      input.value = input.value.replace(/[^0-9]/g, '');
+
+      let countryCode = 'IN';
+      const form = input.closest('form');
+      if (form) {
+        const countrySelect = form.querySelector('[id$="Country"], [id$="countryModal"]');
+        if (countrySelect) {
+          countryCode = countrySelect.value;
+        }
+      }
+
+      const rules = getPhoneRules(countryCode);
+      const length = input.value.length;
+
+      const hintId = input.id === 'addrPhone' ? 'phoneHint' : 'signupPhoneHint';
+      const hint = document.getElementById(hintId);
+      if (hint) {
+        let status = '';
+        if (length > 0) {
+          if (length >= rules.min && length <= rules.max) {
+            status = ' ✅';
+            hint.style.color = '#1b8c4a';
+          } else {
+            status = ' ❌';
+            hint.style.color = '#ff4757';
+          }
+        } else {
+          hint.style.color = '#999';
+        }
+        hint.textContent = `📌 ${rules.code} ${rules.hint} (${length}/${rules.max})${status}`;
+      }
+    }
+
+    function updatePhonePlaceholder() {
+      const country = document.getElementById('addrCountry').value;
+      const rules = getPhoneRules(country);
+      const input = document.getElementById('addrPhone');
+      if (input) {
+        input.placeholder = `${rules.code} ${rules.hint}`;
+        input.maxLength = rules.max;
+        input.minLength = rules.min;
+      }
+      const hint = document.getElementById('phoneHint');
+      if (hint) {
+        hint.textContent = `📌 ${rules.code} ${rules.hint}`;
+        hint.style.color = '#999';
+      }
+    }
+
+    function updateSignupPhonePlaceholder() {
+      const country = document.getElementById('signupCountryModal').value;
+      const rules = getPhoneRules(country);
+      const input = document.getElementById('signupPhoneModal');
+      if (input) {
+        input.placeholder = `${rules.code} ${rules.hint}`;
+        input.maxLength = rules.max;
+        input.minLength = rules.min;
+      }
+      const hint = document.getElementById('signupPhoneHint');
+      if (hint) {
+        hint.textContent = `📌 ${rules.code} ${rules.hint}`;
+        hint.style.color = '#999';
+      }
+    }
+
+    function updateSignupFields() {
+      const country = document.getElementById('signupCountryModal').value;
+      const currency = countryCurrencyMap[country] || 'INR';
+      document.getElementById('signupCurrencyModal').value = currency;
+      updateSignupPhonePlaceholder();
+    }
+
+    // ============================================================
+    // 🌍 AUTO DETECT COUNTRY + LOGIN OVERRIDE
+    // ============================================================
+
+    async function autoDetectCountry() {
+      try {
+        if (isLoggedIn && userData && userData.currency) {
+          return userData.currency;
+        }
+
+        const savedCurrency = localStorage.getItem('user_currency');
+        const savedTime = localStorage.getItem('user_currency_time');
+        const now = Date.now();
+
+        if (savedCurrency && savedTime && (now - parseInt(savedTime)) < 24 * 60 * 60 * 1000) {
+          return savedCurrency;
+        }
+
+        const response = await fetch('/api/detect-country');
+        const data = await response.json();
+
+        if (data.success && data.currency) {
+          localStorage.setItem('user_currency', data.currency);
+          localStorage.setItem('user_country', data.countryCode || 'IN');
+          localStorage.setItem('user_currency_time', String(Date.now()));
+          return data.currency;
+        }
+      } catch (error) {
+        console.log('❌ Auto detect failed:', error);
+      }
+      return 'INR';
+    }
+
+    // ============================================================
+    // API FUNCTIONS
+    // ============================================================
+
     const API_BASE = window.location.origin;
-    const DELIVERY_CHARGE = 25;
+    const DELIVERY_CHARGE_INR = 25;
     let cartItems = [];
     let wishlistItems = [];
     let currentPage = 'home';
@@ -2809,7 +3306,6 @@
     let selectedPayment = null;
     let editingOrderId = null;
     let pendingBuyProductId = null;
-    // Product selected with Buy Now. This must stay independent from cartItems.
     let currentBuyProduct = null;
     let productDB = [];
     let currentSlideIndex = 0;
@@ -2952,15 +3448,22 @@
     }
 
     function renderProducts(products) {
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+
       const grid = document.getElementById('productGrid');
       if (!grid) return;
       if (!products || !products.length) {
         grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:2rem;color:#999;">No products</p>';
         return;
       }
+
       grid.innerHTML = products.map(p => {
         const stars = '★'.repeat(Math.floor(p.rating)) + '☆'.repeat(5 - Math.floor(p.rating));
         const liked = wishlistItems.some(i => i.product_id === p.id);
+        const convertedPrice = convertPrice(p.price, currency);
+        const convertedOldPrice = convertPrice(p.oldPrice, currency);
+
         return `<div class="product" data-id="${p.id}" onclick="openDetail(${p.id})">
           <div class="product-img">
             <span class="discount">${p.discount}</span>
@@ -2971,7 +3474,7 @@
             <div class="category-name">${p.category}</div>
             <h3>${p.name}</h3>
             <div class="rating">${stars} <span>(${p.reviews})</span></div>
-            <div class="price">₹${p.price} <span class="old-price">₹${p.oldPrice}</span></div>
+            <div class="price">${symbol}${convertedPrice} <span class="old-price">${symbol}${convertedOldPrice}</span></div>
             <div class="product-buttons">
               <button class="add" onclick="event.stopPropagation();addToCart(${p.id})">Add Cart</button>
               <button class="buy" onclick="event.stopPropagation();buyNow(${p.id})">Buy Now</button>
@@ -2983,6 +3486,9 @@
 
     function renderDrawerItems(items, type) {
       const body = document.getElementById('drawerBody');
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+
       if (!items || !items.length) {
         const icon = type === 'wishlist' ? '❤️' : '🛒';
         const name = type === 'wishlist' ? 'Wishlist' : 'Cart';
@@ -2992,9 +3498,10 @@
       }
       body.innerHTML = `<div class="drawer-products">${items.map(item => {
         const id = item.product_id || item.id;
+        const convertedPrice = convertPrice(item.price, currency);
         return `<div class="drawer-product">
           <div class="drawer-product-img">${item.image ? `<img src="${item.image}" alt="${item.product_name}" loading="lazy" onerror="this.style.display='none'">` : `<span class="emoji">${item.emoji||'📦'}</span>`}</div>
-          <div class="drawer-product-info"><div class="category-tag">${item.category}</div><h4>${item.product_name}</h4><div class="price">₹${item.price}</div></div>
+          <div class="drawer-product-info"><div class="category-tag">${item.category}</div><h4>${item.product_name}</h4><div class="price">${symbol}${convertedPrice}</div></div>
           <button class="drawer-product-remove" onclick="removeFromDrawer(${id},'${type}')">✕</button>
         </div>`;
       }).join('')}</div>`;
@@ -3036,18 +3543,18 @@
       document.getElementById('sideWishlistCount').textContent = count;
     }
 
-    // ✅ BUY NOW - keep the exact clicked product separate from the cart
+    // ============================================================
+    // BUY NOW
+    // ============================================================
+
     function buyNow(id) {
       const product = productDB.find(p => Number(p.id) === Number(id));
-
       if (!product) {
         showToast('❌ Product not found');
         return;
       }
 
-      // IMPORTANT: save the exact product clicked by the user.
       currentBuyProduct = { ...product };
-      console.log('🛒 BUY NOW PRODUCT:', currentBuyProduct);
 
       if (!isLoggedIn) {
         pendingBuyProductId = product.id;
@@ -3055,7 +3562,6 @@
         return;
       }
 
-      // Buy Now must NOT depend on or modify the cart.
       editingOrderId = null;
       addressData = null;
       selectedPayment = null;
@@ -3082,18 +3588,52 @@
         { id: 'addrState', errorId: 'stateError' }
       ];
       let valid = true;
+
+      const country = document.getElementById('addrCountry').value;
+      const phoneInput = document.getElementById('addrPhone');
+      const cleanPhone = phoneInput.value.replace(/[^0-9]/g, '');
+      const phoneRules = getPhoneRules(country);
+
       fields.forEach(f => {
         const input = document.getElementById(f.id);
         const error = document.getElementById(f.errorId);
+
         if (!input.value.trim()) {
           input.classList.add('error');
-          error.classList.add('show');
+          if (error) error.classList.add('show');
           valid = false;
         } else {
-          input.classList.remove('error');
-          error.classList.remove('show');
+          if (f.id === 'addrPhone') {
+            const length = cleanPhone.length;
+            if (length < phoneRules.min || length > phoneRules.max) {
+              input.classList.add('error');
+              if (error) error.classList.add('show');
+              valid = false;
+            } else {
+              input.classList.remove('error');
+              if (error) error.classList.remove('show');
+            }
+          } else {
+            input.classList.remove('error');
+            if (error) error.classList.remove('show');
+          }
         }
       });
+
+      if (!valid) {
+        const phoneError = document.getElementById('phoneError');
+        if (phoneError && cleanPhone.length > 0) {
+          const length = cleanPhone.length;
+          if (length < phoneRules.min) {
+            phoneError.textContent = `⚠️ Minimum ${phoneRules.min} digits required (currently ${length})`;
+          } else if (length > phoneRules.max) {
+            phoneError.textContent = `⚠️ Maximum ${phoneRules.max} digits allowed (currently ${length})`;
+          } else {
+            phoneError.textContent = '⚠️ Please enter a valid phone number';
+          }
+        }
+      }
+
       return valid;
     }
 
@@ -3112,6 +3652,11 @@
     function submitAddress(e) {
       e.preventDefault();
       if (!validateAddressFields()) { showToast('⚠️ Please fill all fields'); return; }
+
+      const country = document.getElementById('addrCountry').value;
+      const countryName = document.getElementById('addrCountry').options[document.getElementById('addrCountry').selectedIndex].text;
+      const currency = countryCurrencyMap[country] || 'INR';
+
       const address = {
         name: document.getElementById('addrName').value.trim(),
         phone: document.getElementById('addrPhone').value.trim(),
@@ -3119,15 +3664,25 @@
         area: document.getElementById('addrArea').value.trim(),
         pincode: document.getElementById('addrPincode').value.trim(),
         city: document.getElementById('addrCity').value.trim(),
-        state: document.getElementById('addrState').value.trim()
+        state: document.getElementById('addrState').value.trim(),
+        country: country,
+        countryName: countryName,
+        currency: currency
       };
+
       if (editingOrderId) {
         updateOrderAddress(editingOrderId, address);
         return;
       }
+
       addressData = address;
+
+      if (userData) {
+        userData.currency = currency;
+      }
+
       closeAddressForm();
-      showToast('📋 Address saved!');
+      showToast(`📋 Address saved! Currency: ${currency} ${currencySymbols[currency] || '₹'}`);
       setTimeout(openReview, 400);
     }
 
@@ -3141,6 +3696,10 @@
       } catch (e) { showToast('❌ ' + e.message); }
     }
 
+    // ============================================================
+    // AUTH FUNCTIONS
+    // ============================================================
+
     async function handleLoginModal(e) {
       e.preventDefault();
       const emailPhone = document.getElementById('loginEmailPhoneModal').value.trim();
@@ -3150,11 +3709,19 @@
         const data = await apiCall('/api/auth/login', { method: 'POST', body: { emailPhone, password } });
         isLoggedIn = true;
         userData = data.user;
+
+        if (userData && userData.currency) {
+          localStorage.setItem('user_currency', userData.currency);
+          localStorage.setItem('user_country', userData.country || 'IN');
+        }
+
         showToast('✅ Welcome back ' + userData.name + '!');
         closeLoginModal();
         await loadUserCart();
         await loadUserWishlist();
         updateWishlistButtons();
+        renderProducts(productDB);
+
         if (pendingBuyProductId) {
           const pid = pendingBuyProductId;
           pendingBuyProductId = null;
@@ -3171,18 +3738,33 @@
       const email = document.getElementById('signupEmailModal').value.trim();
       const phone = document.getElementById('signupPhoneModal').value.trim();
       const password = document.getElementById('signupPasswordModal').value;
+      const country = document.getElementById('signupCountryModal').value;
+      const currency = countryCurrencyMap[country] || 'INR';
+
       if (!name || !email || !phone || password.length < 6) {
         showToast('Please fill all fields (password min 6 chars)');
         return;
       }
+
       try {
-        const data = await apiCall('/api/auth/register', { method: 'POST', body: { name, email, phone, password } });
+        const data = await apiCall('/api/auth/register', {
+          method: 'POST',
+          body: { name, email, phone, password, country, currency }
+        });
         isLoggedIn = true;
         userData = data.user;
+
+        if (userData && userData.currency) {
+          localStorage.setItem('user_currency', userData.currency);
+          localStorage.setItem('user_country', userData.country || 'IN');
+        }
+
         showToast('🎉 Account created! Welcome ' + name);
         closeLoginModal();
         await loadUserCart();
         await loadUserWishlist();
+        renderProducts(productDB);
+
         if (pendingBuyProductId) {
           const pid = pendingBuyProductId;
           pendingBuyProductId = null;
@@ -3221,6 +3803,34 @@
         loginForm.classList.remove('active');
       }
     }
+
+    async function logoutUser() {
+      try { await apiCall('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+      isLoggedIn = false;
+      userData = null;
+      cartItems = [];
+      wishlistItems = [];
+      updateCartCount();
+      updateWishlistCount();
+
+      localStorage.removeItem('user_currency');
+      localStorage.removeItem('user_country');
+      localStorage.removeItem('user_currency_time');
+
+      const currency = await autoDetectCountry();
+      if (!userData) {
+        userData = { currency: currency };
+      }
+      renderProducts(productDB);
+
+      showToast('👋 Logged out');
+      renderAccountPage();
+      loadProducts();
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
 
     function navigateTo(page) {
       currentPage = page;
@@ -3294,154 +3904,8 @@
       else loadProducts();
     }
 
-    // ============================================================
-    // 🔎 SMART SEARCH + SAVED SEARCHES
-    // ============================================================
-    const SEARCH_HISTORY_KEY = 'novora_search_history';
-    const LAST_SEARCH_KEY = 'novora_last_search';
-
-    function normalizeSearchText(value) {
-      return String(value || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9\s]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function levenshteinDistance(a, b) {
-      a = normalizeSearchText(a);
-      b = normalizeSearchText(b);
-      if (!a) return b.length;
-      if (!b) return a.length;
-
-      const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
-      for (let i = 0; i < a.length; i++) {
-        let cur = [i + 1];
-        for (let j = 0; j < b.length; j++) {
-          const insert = cur[j] + 1;
-          const remove = prev[j + 1] + 1;
-          const replace = prev[j] + (a[i] === b[j] ? 0 : 1);
-          cur.push(Math.min(insert, remove, replace));
-        }
-        for (let j = 0; j < cur.length; j++) prev[j] = cur[j];
-      }
-      return prev[b.length];
-    }
-
-    function wordSimilarity(queryWord, productWord) {
-      if (!queryWord || !productWord) return 0;
-      if (queryWord === productWord) return 1;
-      if (productWord.includes(queryWord) || queryWord.includes(productWord)) return 0.82;
-
-      const distance = levenshteinDistance(queryWord, productWord);
-      const maxLen = Math.max(queryWord.length, productWord.length);
-      if (maxLen <= 2) return distance === 1 ? 0.65 : 0;
-      return distance <= Math.max(1, Math.floor(maxLen * 0.34))
-        ? Math.max(0.45, 1 - distance / maxLen)
-        : 0;
-    }
-
-    function searchScore(product, query) {
-      const q = normalizeSearchText(query);
-      if (!q) return 0;
-
-      const fields = [
-        { value: product.name, weight: 1.00 },
-        { value: product.category, weight: 0.82 },
-        { value: product.description, weight: 0.62 },
-        { value: product.emoji, weight: 0.25 }
-      ];
-
-      let best = 0;
-      const queryWords = q.split(' ').filter(Boolean);
-
-      fields.forEach(({ value, weight }) => {
-        const field = normalizeSearchText(value);
-        if (!field) return;
-
-        if (field === q) best = Math.max(best, 1 * weight);
-        if (field.includes(q)) best = Math.max(best, 0.96 * weight);
-
-        const productWords = field.split(' ').filter(Boolean);
-        queryWords.forEach(qw => {
-          productWords.forEach(pw => {
-            best = Math.max(best, wordSimilarity(qw, pw) * weight);
-          });
-        });
-      });
-
-      const nameWords = normalizeSearchText(product.name).split(' ').filter(Boolean);
-      const matchedWords = queryWords.filter(qw =>
-        nameWords.some(pw => wordSimilarity(qw, pw) >= 0.45)
-      ).length;
-
-      if (queryWords.length && matchedWords) {
-        best = Math.min(1, best + (matchedWords / queryWords.length) * 0.12);
-      }
-
-      return best;
-    }
-
-    function getSearchResults(query) {
-      const scored = productDB
-        .map(product => ({ product, score: searchScore(product, query) }))
-        .sort((a, b) => b.score - a.score);
-
-      // Always show the closest products, even when the spelling is wrong.
-      // If nothing is meaningfully similar, use the closest available products
-      // instead of showing an empty "No products" state.
-      const meaningful = scored.filter(item => item.score >= 0.40);
-      return (meaningful.length ? meaningful : scored.slice(0, Math.min(8, scored.length)))
-        .map(item => item.product);
-    }
-
-    function saveSearchQuery(query) {
-      const clean = normalizeSearchText(query);
-      if (!clean) return;
-
-      localStorage.setItem(LAST_SEARCH_KEY, clean);
-
-      let history = [];
-      try {
-        history = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]');
-        if (!Array.isArray(history)) history = [];
-      } catch (e) {
-        history = [];
-      }
-
-      history = [clean, ...history.filter(item => item !== clean)].slice(0, 10);
-      localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history));
-    }
-
-    function getLastSearchQuery() {
-      return normalizeSearchText(localStorage.getItem(LAST_SEARCH_KEY) || '');
-    }
-
     function getHomeProducts() {
-      const lastQuery = getLastSearchQuery();
-      if (!lastQuery || !productDB.length) return productDB;
-
-      return getSearchResults(lastQuery);
-    }
-
-    function searchProducts() {
-      const rawQuery = document.getElementById('searchInput').value.trim();
-      const q = normalizeSearchText(rawQuery);
-
-      if (!q) {
-        showToast('Type something');
-        renderProducts(getHomeProducts());
-        return;
-      }
-
-      saveSearchQuery(rawQuery);
-
-      const filtered = getSearchResults(q);
-      renderProducts(filtered);
-
-      showToast(filtered.length + ' related results');
+      return productDB;
     }
 
     function selectCategory(cat) {
@@ -3488,17 +3952,24 @@
       document.body.style.overflow = '';
     }
 
+    // ============================================================
+    // REVIEW FUNCTIONS
+    // ============================================================
+
     function openReview() {
       const product = currentBuyProduct;
-
       if (!product) {
         showToast('❌ No product selected');
         return;
       }
 
-      const price = Number(product.price) || 0;
-      const oldPrice = Number(product.oldPrice) || price;
-      const discountAmount = Math.max(0, oldPrice - price);
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+      const priceInINR = Number(product.price) || 0;
+      const oldPriceInINR = Number(product.oldPrice) || priceInINR;
+      const convertedPrice = convertPrice(priceInINR, currency);
+      const convertedOldPrice = convertPrice(oldPriceInINR, currency);
+      const discountAmount = Math.round((oldPriceInINR - priceInINR) * exchangeRates[currency] * 100) / 100;
 
       const imgBox = document.getElementById('reviewProductImg');
       if (imgBox) {
@@ -3508,32 +3979,29 @@
       }
 
       document.getElementById('reviewProductName').textContent = product.name;
-      document.getElementById('reviewProductPrice').textContent = `₹${price}`;
-      document.getElementById('reviewProductOld').textContent = `₹${oldPrice}`;
+      document.getElementById('reviewProductPrice').textContent = `${symbol}${convertedPrice}`;
+      document.getElementById('reviewProductOld').textContent = `${symbol}${convertedOldPrice}`;
       document.getElementById('reviewProductOff').textContent =
-        product.discount || `${oldPrice ? Math.round((discountAmount / oldPrice) * 100) : 0}% OFF`;
+        product.discount || `${oldPriceInINR ? Math.round(((oldPriceInINR - priceInINR) / oldPriceInINR) * 100) : 0}% OFF`;
 
-      // Update review price details if those IDs exist in the UI.
-      const setText = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = value;
-      };
-      setText('offerAmount', `₹${discountAmount} OFF`);
-      setText('offerDiscount', `-₹${discountAmount}`);
-      setText('priceDetailOriginal', `+ ₹${oldPrice}`);
-      setText('priceDetailDiscount', `- ₹${discountAmount}`);
-      setText('priceDetailTotal', `₹${price}`);
+      document.getElementById('offerAmount').textContent = `${symbol}${discountAmount} OFF`;
+      document.getElementById('offerDiscount').textContent = `-${symbol}${discountAmount}`;
+      document.getElementById('priceDetailOriginal').textContent = `+ ${symbol}${convertedOldPrice}`;
+      document.getElementById('priceDetailDiscount').textContent = `- ${symbol}${discountAmount}`;
+      document.getElementById('priceDetailTotal').textContent = `${symbol}${convertedPrice}`;
 
       const totalBarLabel = document.getElementById('totalBarLabel');
       if (totalBarLabel) {
-        totalBarLabel.innerHTML = `💰 ₹${price} <span class="discount">₹${discountAmount} OFF</span>`;
+        totalBarLabel.innerHTML = `💰 ${symbol}${convertedPrice} <span class="discount">${symbol}${discountAmount} OFF</span>`;
       }
 
       const reviewAddress = document.getElementById('reviewAddress');
       if (reviewAddress && addressData) {
         reviewAddress.innerHTML =
           `${addressData.name} - ${addressData.phone}<br>` +
-          `${addressData.house}, ${addressData.area}, ${addressData.city}, ${addressData.state} - ${addressData.pincode}`;
+          `${addressData.house}, ${addressData.area}, ${addressData.city}, ${addressData.state}<br>` +
+          `📍 ${addressData.countryName} - ${addressData.pincode}<br>` +
+          `💰 ${currency} ${symbol}`;
       }
 
       document.getElementById('reviewOverlay').classList.add('active');
@@ -3559,8 +4027,9 @@
       setTimeout(openAddressForm, 300); }
 
     // ============================================================
-    // ✅ PAYMENT FUNCTIONS - always use the exact Buy Now product
+    // PAYMENT FUNCTIONS
     // ============================================================
+
     function getCurrentBuyProduct() {
       if (!currentBuyProduct) {
         showToast('❌ No product selected');
@@ -3581,22 +4050,27 @@
       const product = getCurrentBuyProduct();
       if (!product) return;
 
-      const price = getProductPrice(product);
-      const oldPrice = getProductOldPrice(product);
-      const discountAmount = Math.max(0, oldPrice - price);
-      const onlinePrice = Math.max(0, price - 30);
-      const codTotal = price + DELIVERY_CHARGE;
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+      const priceInINR = getProductPrice(product);
+      const oldPriceInINR = getProductOldPrice(product);
+      const discountAmount = Math.round((oldPriceInINR - priceInINR) * exchangeRates[currency] * 100) / 100;
+      const convertedPrice = convertPrice(priceInINR, currency);
+      const convertedOldPrice = convertPrice(oldPriceInINR, currency);
+      const deliveryChargeConverted = convertPrice(DELIVERY_CHARGE_INR, currency);
+      const onlinePrice = Math.max(0, convertedPrice - convertPrice(30, currency));
+      const codTotal = convertedPrice + deliveryChargeConverted;
 
-      document.getElementById('paymentOfferAmount').textContent = `₹${discountAmount} OFF`;
-      document.getElementById('paymentOfferDiscount').textContent = `-₹${discountAmount}`;
-      document.getElementById('codPrice').textContent = `₹${codTotal}`;
-      document.getElementById('onlinePrice').textContent = `₹${onlinePrice}`;
-      document.getElementById('paymentPriceOriginal').textContent = `+ ₹${oldPrice}`;
-      document.getElementById('paymentPriceDiscount').textContent = `- ₹${discountAmount}`;
-      document.getElementById('paymentDeliveryCharge').textContent = `+ ₹${DELIVERY_CHARGE}`;
-      document.getElementById('paymentPriceTotal').textContent = `₹${codTotal}`;
+      document.getElementById('paymentOfferAmount').textContent = `${symbol}${discountAmount} OFF`;
+      document.getElementById('paymentOfferDiscount').textContent = `-${symbol}${discountAmount}`;
+      document.getElementById('codPrice').textContent = `${symbol}${codTotal}`;
+      document.getElementById('onlinePrice').textContent = `${symbol}${onlinePrice}`;
+      document.getElementById('paymentPriceOriginal').textContent = `+ ${symbol}${convertedOldPrice}`;
+      document.getElementById('paymentPriceDiscount').textContent = `- ${symbol}${discountAmount}`;
+      document.getElementById('paymentDeliveryCharge').textContent = `+ ${symbol}${deliveryChargeConverted}`;
+      document.getElementById('paymentPriceTotal').textContent = `${symbol}${codTotal}`;
       document.getElementById('paymentTotalBar').innerHTML =
-        `💰 ₹${codTotal} <span class="discount">₹${discountAmount} OFF</span>`;
+        `💰 ${symbol}${codTotal} <span class="discount">${symbol}${discountAmount} OFF</span>`;
 
       selectedPayment = 'cod';
       document.getElementById('codCard').classList.add('active');
@@ -3620,46 +4094,47 @@
       selectedPayment = method;
       document.querySelectorAll('.payment-method-card').forEach(c => c.classList.remove('active'));
 
-      const price = getProductPrice(product);
-      const oldPrice = getProductOldPrice(product);
-      const discountAmount = Math.max(0, oldPrice - price);
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+      const priceInINR = getProductPrice(product);
+      const oldPriceInINR = getProductOldPrice(product);
+      const discountAmount = Math.round((oldPriceInINR - priceInINR) * exchangeRates[currency] * 100) / 100;
+      const convertedPrice = convertPrice(priceInINR, currency);
+      const deliveryChargeConverted = convertPrice(DELIVERY_CHARGE_INR, currency);
 
       if (method === 'cod') {
-        const total = price + DELIVERY_CHARGE;
+        const total = convertedPrice + deliveryChargeConverted;
         document.getElementById('codCard').classList.add('active');
-        document.getElementById('codPrice').textContent = `₹${total}`;
-        document.getElementById('paymentPriceTotal').textContent = `₹${total}`;
+        document.getElementById('codPrice').textContent = `${symbol}${total}`;
+        document.getElementById('paymentPriceTotal').textContent = `${symbol}${total}`;
         document.getElementById('paymentTotalBar').innerHTML =
-          `💰 ₹${total} <span class="discount">₹${discountAmount} OFF</span>`;
+          `💰 ${symbol}${total} <span class="discount">${symbol}${discountAmount} OFF</span>`;
       } else {
-        const total = Math.max(0, price - 30);
+        const total = Math.max(0, convertedPrice - convertPrice(30, currency));
         document.getElementById('onlineCard').classList.add('active');
-        document.getElementById('onlinePrice').textContent = `₹${total}`;
-        document.getElementById('paymentPriceTotal').textContent = `₹${total}`;
+        document.getElementById('onlinePrice').textContent = `${symbol}${total}`;
+        document.getElementById('paymentPriceTotal').textContent = `${symbol}${total}`;
         document.getElementById('paymentTotalBar').innerHTML =
-          `💰 ₹${total} <span class="discount">₹${discountAmount} OFF</span>`;
+          `💰 ${symbol}${total} <span class="discount">${symbol}${discountAmount} OFF</span>`;
       }
     }
 
     // ============================================================
-    // ✅ OPEN RAZORPAY PAYMENT (Key from server)
+    // RAZORPAY PAYMENT
     // ============================================================
+
     async function openRazorpayPayment(amount, orderId, productName) {
       try {
         const keyData = await apiCall('/api/get-key');
+        const currency = userData?.currency || 'INR';
 
         const options = {
           key: keyData.key_id,
           amount: Math.round(Number(amount) * 100),
-          currency: 'INR',
+          currency: currency,
           name: 'NOVORA',
           description: productName || 'NOVORA Order',
           order_id: orderId,
-
-          handler: function(response) {
-            console.log('PAYMENT SUCCESS:', response);
-            verifyPayment(response, amount);
-          },
 
           prefill: {
             name: userData?.name || '',
@@ -3668,6 +4143,11 @@
           },
 
           theme: { color: '#6c3cff' },
+
+          handler: function(response) {
+            console.log('PAYMENT SUCCESS:', response);
+            verifyPayment(response, amount);
+          },
 
           modal: {
             ondismiss: function() {
@@ -3681,13 +4161,7 @@
 
         rzp.on('payment.failed', function(response) {
           console.error('RAZORPAY PAYMENT FAILED:', response.error);
-          alert(
-            'Payment Failed!\n\n' +
-            'Code: ' + (response.error.code || '') + '\n' +
-            'Description: ' + (response.error.description || '') + '\n' +
-            'Reason: ' + (response.error.reason || '') + '\n' +
-            'Step: ' + (response.error.step || '')
-          );
+          alert('Payment Failed!\n' + response.error.description);
           document.getElementById('placeOrderBtn').disabled = false;
           document.getElementById('paymentLoading').classList.remove('active');
         });
@@ -3728,12 +4202,12 @@
       if (!product) return;
 
       try {
-        const price = getProductPrice(product);
-        const isCodDeliveryPayment =
-          selectedPayment === 'cod' && Number(amount) === Number(DELIVERY_CHARGE);
+        const currency = userData?.currency || 'INR';
+        const priceInINR = getProductPrice(product);
+        const isCodDeliveryPayment = selectedPayment === 'cod' && Number(amount) === Number(convertPrice(DELIVERY_CHARGE_INR, currency));
 
         const totalAmount = isCodDeliveryPayment
-          ? price + DELIVERY_CHARGE
+          ? convertPrice(priceInINR, currency) + convertPrice(DELIVERY_CHARGE_INR, currency)
           : Number(amount);
 
         const paymentMethod = isCodDeliveryPayment
@@ -3778,48 +4252,6 @@
       }
     }
 
-    async function placeOrderDirect(amount) {
-      const product = getCurrentBuyProduct();
-      if (!product) return;
-
-      try {
-        const orderData = {
-          product_id: product.id,
-          product_name: product.name,
-          total: Number(amount),
-          payment_method: 'Cash on Delivery',
-          address: addressData || {
-            name: userData?.name || 'Guest',
-            phone: userData?.phone || '',
-            house: '',
-            area: '',
-            pincode: '',
-            city: '',
-            state: ''
-          }
-        };
-
-        await apiCall('/api/orders', { method: 'POST', body: orderData });
-
-        closePayment();
-        closeReview();
-        editingOrderId = null;
-        addressData = null;
-        selectedPayment = null;
-        currentBuyProduct = null;
-
-        updateOrderCount();
-        showToast('✅ Order placed! (COD)');
-        document.getElementById('placeOrderBtn').disabled = false;
-        document.getElementById('paymentLoading').classList.remove('active');
-        setTimeout(() => navigateTo('orders'), 500);
-      } catch (err) {
-        showToast('❌ ' + err.message);
-        document.getElementById('placeOrderBtn').disabled = false;
-        document.getElementById('paymentLoading').classList.remove('active');
-      }
-    }
-
     async function placeOrderFinal() {
       if (!selectedPayment) {
         showToast('⚠️ Select payment method');
@@ -3835,10 +4267,14 @@
       const product = getCurrentBuyProduct();
       if (!product) return;
 
-      const price = getProductPrice(product);
+      const currency = userData?.currency || 'INR';
+      const priceInINR = getProductPrice(product);
+      const convertedPrice = convertPrice(priceInINR, currency);
+      const deliveryChargeConverted = convertPrice(DELIVERY_CHARGE_INR, currency);
+
       const amount = selectedPayment === 'cod'
-        ? price + DELIVERY_CHARGE
-        : Math.max(0, price - 30);
+        ? convertedPrice + deliveryChargeConverted
+        : Math.max(0, convertedPrice - convertPrice(30, currency));
 
       const btn = document.getElementById('placeOrderBtn');
       const loading = document.getElementById('paymentLoading');
@@ -3848,14 +4284,14 @@
 
       try {
         const paymentAmount = selectedPayment === 'cod'
-          ? DELIVERY_CHARGE
+          ? deliveryChargeConverted
           : amount;
 
         const order = await apiCall('/api/create-order', {
           method: 'POST',
           body: {
             amount: paymentAmount,
-            currency: 'INR',
+            currency: currency,
             receipt: `${selectedPayment}_${product.id}_${Date.now()}`,
             product_id: product.id,
             product_name: product.name
@@ -3880,23 +4316,31 @@
       }
     }
 
+    // ============================================================
+    // ORDERS FUNCTIONS
+    // ============================================================
+
     async function renderOrdersPage() {
       let orders = [];
       try { const data = await apiCall('/api/orders');
         orders = data.orders || []; } catch (e) { orders = []; }
       const content = document.getElementById('pageContent');
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+
       if (!orders.length) {
         content.innerHTML =
           `<div class="page-content"><h1>📦 My Orders</h1><div class="card"><div style="text-align:center;padding:30px 10px;"><span style="font-size:60px;">🛒</span><p style="font-size:20px;margin-top:14px;">No orders yet</p><button onclick="navigateTo('home')" style="margin-top:16px;padding:12px 30px;background:#6c3cff;color:white;border:0;border-radius:25px;cursor:pointer;">Start Shopping</button></div></div></div>`;
       } else {
         content.innerHTML =
-          `<div class="page-content"><h1>📦 My Orders (${orders.length})</h1>${orders.map(o => `
-          <div class="card" style="border-left:4px solid ${o.status === 'Pending' ? '#ffa500' : o.status === 'Completed' ? '#1b8c4a' : '#ffa500'}; cursor:pointer;" onclick="openOrderDetail(${o.id})">
+          `<div class="page-content"><h1>📦 My Orders (${orders.length})</h1>${orders.map(o => {
+            const convertedTotal = convertPrice(o.total, currency);
+            return `<div class="card" style="border-left:4px solid ${o.status === 'Pending' ? '#ffa500' : o.status === 'Completed' ? '#1b8c4a' : '#ffa500'}; cursor:pointer;" onclick="openOrderDetail(${o.id})">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;"><h3 style="font-size:16px;">${o.product_name}</h3><span style="background:${o.status === 'Completed' ? '#d4edda' : '#fff3cd'};padding:2px 12px;border-radius:12px;font-size:12px;font-weight:600;color:${o.status === 'Completed' ? '#155724' : '#856404'};">${o.status}</span></div>
-            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#555;margin-top:6px;"><span>📅 ${new Date(o.created_at).toLocaleDateString('en-IN')}</span><span>₹${o.total}</span><span>💳 ${o.payment_method}</span></div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px;color:#555;margin-top:6px;"><span>📅 ${new Date(o.created_at).toLocaleDateString('en-IN')}</span><span>${symbol}${convertedTotal}</span><span>💳 ${o.payment_method}</span></div>
             <div style="font-size:12px;color:#999;">${o.address?.name || 'Guest'} · ${o.address?.city || ''}</div>
-          </div>
-        `).join('')}</div>`;
+          </div>`;
+          }).join('')}</div>`;
       }
       updateOrderCount();
     }
@@ -3911,6 +4355,9 @@
         const productImage = product ? product.image : null;
         const productEmoji = product ? product.emoji : '📦';
         const productName = order.product_name || 'Product';
+        const currency = userData?.currency || 'INR';
+        const symbol = currencySymbols[currency] || '₹';
+        const convertedTotal = convertPrice(order.total, currency);
 
         const orderDate = new Date(order.created_at);
         const today = new Date();
@@ -3945,16 +4392,16 @@
             </div>
             <div class="info">
               <div class="name">${productName}</div>
-              <div class="price">₹${order.total}</div>
+              <div class="price">${symbol}${convertedTotal}</div>
               <div class="view-link">🔗 Click to view product</div>
             </div>
           </div>
-          
+
           <div class="order-meta"><strong>Order ID:</strong> #${order.id}</div>
           <div class="order-meta"><strong>Placed on:</strong> ${new Date(order.created_at).toLocaleDateString('en-IN')}</div>
           <div class="order-meta"><strong>Payment:</strong> ${order.payment_method}</div>
           <div class="order-meta"><strong>Status:</strong> <span style="color:${order.status === 'Pending' ? '#ffa500' : order.status === 'Completed' ? '#1b8c4a' : '#ffa500'};font-weight:700;">${order.status}</span></div>
-          
+
           <div class="order-delivery">
             <div class="est">
               <span style="font-size:20px;">🚚</span>
@@ -3971,24 +4418,24 @@
             </div>
             <button class="edit-address-btn" onclick="editAddressFromOrder(${order.id})">✏️ Edit Address</button>
           </div>
-          
+
           ${isDelivered && order.status !== 'Completed' ? `
             <button class="delivery-received-btn" onclick="markDeliveryReceived(${order.id})">
               📦 Delivery Received ✅
             </button>
           ` : ''}
-          
+
           ${order.status === 'Completed' ? `
             <div class="order-completed-badge">✅ Order Completed Successfully!</div>
           ` : ''}
-          
+
           ${!isDelivered && order.status !== 'Completed' ? `
             <div class="order-actions">
               <button class="cancel-btn" onclick="cancelOrder(${order.id})">❌ Cancel Order</button>
               <div class="cancel-note">Order can be cancelled within 24 hours</div>
             </div>
           ` : ''}
-          
+
           <div class="order-actions">
             <button class="close-btn" onclick="closeOrderDetail()">Close</button>
           </div>
@@ -4143,6 +4590,10 @@
       } catch (e) {}
     }
 
+    // ============================================================
+    // ACCOUNT PAGE
+    // ============================================================
+
     function renderAccountPage() {
       const content = document.getElementById('pageContent');
       content.innerHTML =
@@ -4152,23 +4603,17 @@
         <div class="card"><div style="text-align:center;padding:30px 10px;"><span style="font-size:60px;">🔐</span><p style="font-size:20px;margin-top:14px;">Please login to view your account</p><button onclick="openLoginModal()" style="margin-top:16px;padding:12px 30px;background:#6c3cff;color:white;border:0;border-radius:25px;cursor:pointer;">Login / Sign Up</button></div></div>`}</div>`;
     }
 
-    async function logoutUser() {
-      try { await apiCall('/api/auth/logout', { method: 'POST' }); } catch (e) {}
-      isLoggedIn = false;
-      userData = null;
-      cartItems = [];
-      wishlistItems = [];
-      updateCartCount();
-      updateWishlistCount();
-      showToast('👋 Logged out');
-      renderAccountPage();
-      loadProducts();
-    }
-
     function renderDealsPage() {
       const products = productDB.length ? productDB : [];
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+
       document.getElementById('pageContent').innerHTML =
-        `<div class="page-content"><h1>🔥 Special Deals</h1><div class="card"><h3>🎉 Today's Best Offers</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:16px;">${products.slice(0,6).map(p => `<div style="background:#f0ecff;padding:16px;border-radius:12px;text-align:center;"><span style="font-size:30px;">${p.emoji||'📦'}</span><h4 style="margin-top:8px;">${p.name}</h4><p style="color:#6c3cff;font-weight:bold;">Save ₹${p.oldPrice-p.price}</p><button onclick="navigateTo('home')" style="padding:6px 14px;background:#6c3cff;color:white;border:0;border-radius:15px;cursor:pointer;">View</button></div>`).join('')}</div></div></div>`;
+        `<div class="page-content"><h1>🔥 Special Deals</h1><div class="card"><h3>🎉 Today's Best Offers</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:16px;">${products.slice(0,6).map(p => {
+          const convertedPrice = convertPrice(p.price, currency);
+          const convertedOldPrice = convertPrice(p.oldPrice, currency);
+          return `<div style="background:#f0ecff;padding:16px;border-radius:12px;text-align:center;"><span style="font-size:30px;">${p.emoji||'📦'}</span><h4 style="margin-top:8px;">${p.name}</h4><p style="color:#6c3cff;font-weight:bold;">Save ${symbol}${(convertedOldPrice - convertedPrice).toFixed(2)}</p><button onclick="navigateTo('home')" style="padding:6px 14px;background:#6c3cff;color:white;border:0;border-radius:15px;cursor:pointer;">View</button></div>`;
+        }).join('')}</div></div></div>`;
     }
 
     function renderContactPage() { document.getElementById('pageContent').innerHTML =
@@ -4176,6 +4621,10 @@
 
     function renderAboutPage() { document.getElementById('pageContent').innerHTML =
         `<div class="page-content"><h1>ℹ️ About</h1><div class="card"><p>NOVORA – Smart Shopping.</p></div></div>`; }
+
+    // ============================================================
+    // PRODUCT DETAIL FUNCTIONS
+    // ============================================================
 
     function productSlug(product) {
       return String(product?.name || '')
@@ -4210,7 +4659,7 @@
       const shareUrl = getProductShareUrl(product);
       const shareData = {
         title: `NOVORA — ${product.name}`,
-        text: `Check out ${product.name} on NOVORA for ₹${product.price}.`,
+        text: `Check out ${product.name} on NOVORA.`,
         url: shareUrl
       };
 
@@ -4259,13 +4708,20 @@
     function openDetail(id) {
       const product = productDB.find(p => p.id === id);
       if (!product) return;
+
+      const currency = userData?.currency || 'INR';
+      const symbol = currencySymbols[currency] || '₹';
+      const convertedPrice = convertPrice(product.price, currency);
+      const convertedOldPrice = convertPrice(product.oldPrice, currency);
+
       currentDetailId = id;
       document.getElementById('dName').textContent = product.name;
       document.getElementById('dSub').textContent = product.category;
-      document.getElementById('dPrice').textContent = '₹' + product.price;
-      document.getElementById('dOld').textContent = '₹' + product.oldPrice;
+      document.getElementById('dPrice').textContent = symbol + convertedPrice;
+      document.getElementById('dOld').textContent = symbol + convertedOldPrice;
       document.getElementById('dOff').textContent = product.discount;
       document.getElementById('dBadge').textContent = product.brand ? '★ ' + product.brand : '★ BEST PICK';
+
       productImages = (product.images && product.images.length > 0) ? product.images : [product.image];
       if (productImages.length <= 1) {
         document.querySelector('.slider-btn.prev').style.display = 'none';
@@ -4295,13 +4751,18 @@
       const sameCategory = productDB.filter(p => String(p.id) !== currentId && String(p.category || '').trim().toLowerCase() === currentCategory);
       const otherProducts = productDB.filter(p => String(p.id) !== currentId && String(p.category || '').trim().toLowerCase() !== currentCategory);
       const similar = [...sameCategory, ...otherProducts].slice(0, 4);
-      document.getElementById('dSimilar').innerHTML = similar.map(p => `
-        <div class="related-item" onclick="openDetail(${JSON.stringify(p.id)})">
+
+      const similarCurrency = userData?.currency || 'INR';
+      const similarSymbol = currencySymbols[similarCurrency] || '₹';
+
+      document.getElementById('dSimilar').innerHTML = similar.map(p => {
+        const converted = convertPrice(p.price, similarCurrency);
+        return `<div class="related-item" onclick="openDetail(${JSON.stringify(p.id)})">
           <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
           <div class="r-name">${p.name}</div>
-          <div class="r-price">₹${p.price}</div>
-        </div>
-      `).join('');
+          <div class="r-price">${similarSymbol}${converted}</div>
+        </div>`;
+      }).join('');
       currentSlideIndex = 0;
       updateSlider();
       document.getElementById('detailOverlay').classList.add('active');
@@ -4340,6 +4801,10 @@
       if (p) toggleWishlist(p.id);
     }
 
+    // ============================================================
+    // AUTH STATUS CHECK
+    // ============================================================
+
     async function checkAuthStatus() {
       try {
         const data = await apiCall('/api/auth/me');
@@ -4362,8 +4827,23 @@
       }
     }
 
+    // ============================================================
+    // DOM CONTENT LOADED
+    // ============================================================
+
     document.addEventListener('DOMContentLoaded', async function() {
       await checkAuthStatus();
+
+      if (isLoggedIn && userData && userData.currency) {
+        localStorage.setItem('user_currency', userData.currency);
+        localStorage.setItem('user_country', userData.country || 'IN');
+      } else {
+        const currency = await autoDetectCountry();
+        if (!userData) {
+          userData = { currency: currency };
+        }
+      }
+
       loadProducts();
 
       document.getElementById('reviewContinueBtn').addEventListener('click', function(e) {
@@ -4372,13 +4852,28 @@
         openPayment();
       });
 
-      const savedSearch = getLastSearchQuery();
-      if (savedSearch) {
-        document.getElementById('searchInput').value = savedSearch;
-      }
+      // Search input events
+      document.getElementById('searchInput').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchProducts();
+        }
+      });
 
-      document.getElementById('searchInput').addEventListener('keydown', e => {
-        if (e.key === 'Enter') searchProducts();
+      document.getElementById('searchInput').addEventListener('focus', function() {
+        renderSearchHistory();
+      });
+
+      document.getElementById('searchInput').addEventListener('blur', function() {
+        setTimeout(() => {
+          document.getElementById('searchHistoryContainer').style.display = 'none';
+        }, 300);
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function() {
+        if (this.value.trim()) {
+          renderSearchHistory();
+        }
       });
 
       document.addEventListener('keydown', e => {
@@ -4395,11 +4890,22 @@
         }
       });
 
+      // Set initial phone placeholders
+      setTimeout(() => {
+        updatePhonePlaceholder();
+        updateSignupPhonePlaceholder();
+      }, 100);
+
       updateCartCount();
       updateWishlistCount();
       updateOrderCount();
+      renderSearchHistory();
       navigateTo('home');
     });
+
+    // ============================================================
+    // WINDOW EXPORTS
+    // ============================================================
 
     window.navigateTo = navigateTo;
     window.openDrawer = openDrawer;
@@ -4454,7 +4960,16 @@
     window.openRazorpayPayment = openRazorpayPayment;
     window.verifyPayment = verifyPayment;
     window.placeOrderAfterPayment = placeOrderAfterPayment;
-    window.placeOrderDirect = placeOrderDirect;
+    window.updateSignupFields = updateSignupFields;
+    window.searchFromHistory = searchFromHistory;
+    window.clearSearchHistory = clearSearchHistory;
+    window.renderSearchHistory = renderSearchHistory;
+    window.updateAddressCurrency = updateAddressCurrency;
+    window.convertPrice = convertPrice;
+    window.getFormattedPrice = getFormattedPrice;
+    window.validatePhoneInput = validatePhoneInput;
+    window.updatePhonePlaceholder = updatePhonePlaceholder;
+    window.updateSignupPhonePlaceholder = updateSignupPhonePlaceholder;
   </script>
 </body>
 </html>

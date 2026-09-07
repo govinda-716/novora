@@ -669,7 +669,26 @@ const PRODUCTS = [
     image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80",
     emoji: "🌸",
     description: "Long-lasting car air freshener with natural scent"
-  }
+  },
+   {
+  id: 903,
+  name: "Cute Cartoon Oversized Fuzzy Hoodie",
+  category: "Fashion",
+  price: 999,
+  oldPrice: 1499,
+  discount: "33% OFF",
+  rating: 4.8,
+  reviews: 126,
+  image: "images/cartoon-hoodie-front.jpg",
+  images: [
+    "images/cartoon-hoodie-front.jpg",
+    "images/cartoon-hoodie-side.png",
+    "images/cartoon-hoodie-back-blueprint.png",
+    "images/cartoon-hoodie-details.png"
+  ],
+  emoji: "🧥",
+  description: "Cute cartoon oversized fuzzy hoodie for girls with soft warm fleece fabric, character hood, front zipper, elastic cuffs and spacious front pockets."
+ }
 ];
 
 // ✅ Global variable - Index.html isko use karega
