@@ -238,30 +238,6 @@ async function initDatabase() {
 initDatabase();
 
 // ============================================================
-// Helper: Convert db methods to use pool
-// ============================================================
-
-// For SELECT queries
-function dbQuery(text, params) {
-  return pool.query(text, params);
-}
-
-// For INSERT/UPDATE/DELETE with returning
-function dbRun(text, params) {
-  return pool.query(text, params);
-}
-
-// For single row
-function dbGet(text, params) {
-  return pool.query(text, params).then(result => result.rows[0] || null);
-}
-
-// For all rows
-function dbAll(text, params) {
-  return pool.query(text, params).then(result => result.rows);
-}
-
-// ============================================================
 // 🌍 IP BASED COUNTRY DETECTION API
 // ============================================================
 
@@ -304,7 +280,7 @@ app.get('/api/detect-country', async (req, res) => {
 });
 
 // ============================================================
-// ✅ USER AUTH ROUTES (PostgreSQL Version)
+// ✅ USER AUTH ROUTES
 // ============================================================
 
 app.post('/api/auth/register', async (req, res) => {
@@ -435,7 +411,7 @@ app.get('/api/products', async (req, res) => {
 });
 
 // ============================================================
-// 🛒 CART ROUTES (PostgreSQL)
+// 🛒 CART ROUTES
 // ============================================================
 
 app.get('/api/cart', async (req, res) => {
@@ -519,7 +495,7 @@ app.delete('/api/cart', async (req, res) => {
 });
 
 // ============================================================
-// ❤️ WISHLIST ROUTES (PostgreSQL)
+// ❤️ WISHLIST ROUTES
 // ============================================================
 
 app.get('/api/wishlist', async (req, res) => {
@@ -587,7 +563,7 @@ app.delete('/api/wishlist/:product_id', async (req, res) => {
 });
 
 // ============================================================
-// 📦 USER ORDERS (PostgreSQL)
+// 📦 USER ORDERS
 // ============================================================
 
 app.get('/api/orders', async (req, res) => {
@@ -862,7 +838,7 @@ app.post('/api/verify-payment', async (req, res) => {
 });
 
 // ============================================================
-// 🔐 ADMIN ROUTES (PostgreSQL)
+// 🔐 ADMIN ROUTES
 // ============================================================
 
 function requireAdmin(req, res, next) {
